@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=240">
+<title>Mini Browser</title>
+<style>
+body {
+  background:#000;
+  color:#fff;
+  font-family: Arial;
+  text-align:center;
+}
+input {
+  width:90%;
+  font-size:14px;
+}
+button {
+  width:90%;
+  padding:6px;
+  margin:4px;
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+<h3>Mini Browser</h3>
+
+<input id="url" placeholder="example.com">
+<button onclick="go()">GO</button>
+
+<button onclick="openSite('https://google.com')">Google</button>
+<button onclick="openSite('https://m.wikipedia.org')">Wikipedia</button>
+<button onclick="openSite('https://lite.duckduckgo.com')">DuckDuckGo</button>
+
+<script>
+function go() {
+  let u = document.getElementById('url').value;
+  if (!u.startsWith('http')) u = 'https://' + u;
+  location.href = u;
+}
+function openSite(url) {
+  location.href = url;
+}
+</script>
+</body>
+</html>
